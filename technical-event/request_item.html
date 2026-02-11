@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Item</title>
+    <style>
+        /* Center everything on the page */
+        body {
+            font-family: Calibri, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffffff;
+        }
+
+        /* Wrapper to align the Vendor label outside the grey box */
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            width: 750px;
+        }
+
+        /* Top Left Label */
+        .vendor-label {
+            font-size: 14px;
+            color: black;
+            margin-bottom: 8px;
+            margin-left: 5px;
+        }
+
+        /* Main Grey Container */
+        .request-container {
+            background-color: #e6e6e6; /* Light grey */
+            padding: 30px 40px 50px 40px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Top Row Navigation */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        /* Standard Blue Buttons */
+        .nav-btn {
+            background-color: #4a7fc0; /* Dark blue */
+            color: black;
+            border: none;
+            padding: 12px 30px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+
+        .nav-btn:active {
+            background-color: #366092;
+            color: white;
+        }
+
+        /* Wide Title Banner */
+        .title-banner {
+            background-color: #4a7fc0;
+            color: black;
+            flex-grow: 1;
+            text-align: center;
+            padding: 12px;
+            margin: 0 30px;
+            font-size: 15px;
+            border-radius: 2px;
+        }
+
+        /* Items Grid Row */
+        .items-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* Tall Item Cards */
+        .item-card {
+            background-color: #4a7fc0;
+            color: black;
+            width: 130px;
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            border-radius: 2px;
+            box-shadow: 2px 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        .item-card:active {
+            transform: scale(0.98);
+            background-color: #366092;
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <div class="vendor-label">Vendor</div>
+
+        <div class="request-container">
+            
+            <div class="top-nav">
+                <button class="nav-btn" id="homeBtn">Home</button>
+                <div class="title-banner">Request Item</div>
+                <button class="nav-btn" id="logoutBtn">LogOut</button>
+            </div>
+
+            <div class="items-row">
+                <div class="item-card" onclick="alert('Viewing Item 1')">Item 1</div>
+                <div class="item-card" onclick="alert('Viewing Item 2')">Item 2</div>
+                <div class="item-card" onclick="alert('Viewing Item 3')">Item 3</div>
+                <div class="item-card" onclick="alert('Viewing Item 4')">Item 4</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Button Logic
+        document.getElementById('homeBtn').addEventListener('click', function() {
+            alert('Navigating to Home...');
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            alert('Logging Out...');
+        });
+    </script>
+
+</body>
+</html>

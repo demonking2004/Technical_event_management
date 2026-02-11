@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Status</title>
+    <style>
+        /* Center everything on the page */
+        body {
+            font-family: Calibri, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffffff;
+        }
+
+        /* Main Grey Container */
+        .update-container {
+            background-color: #e6e6e6; /* Light grey */
+            padding: 40px;
+            width: 700px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Top Navigation (Home & LogOut) */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        /* Standard Blue Buttons */
+        .nav-btn {
+            background-color: #4a7fc0; /* Dark blue */
+            color: black;
+            border: none;
+            padding: 12px 30px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .nav-btn:active {
+            background-color: #366092;
+            color: white;
+        }
+
+        /* Large Central Update Panel */
+        .update-panel {
+            background-color: #4a7fc0;
+            border-radius: 20px;
+            padding: 20px 40px 40px 40px;
+            width: 300px;
+            margin: 0 auto 30px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Panel Title */
+        .panel-title {
+            color: black;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        /* Radio Options Container */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+
+        /* Individual Radio Label/Button styling */
+        .radio-label {
+            background-color: #ddebf7; /* Light blue/white */
+            padding: 8px 15px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 14px;
+            color: black;
+        }
+
+        .radio-label input[type="radio"] {
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        /* Bottom Update Button */
+        .bottom-update-btn {
+            background-color: #4a7fc0;
+            color: black;
+            border: none;
+            padding: 12px 40px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .bottom-update-btn:active {
+            background-color: #366092;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="update-container">
+        
+        <div class="top-nav">
+            <button class="nav-btn" id="homeBtn">Home</button>
+            <button class="nav-btn" id="logoutBtn">LogOut</button>
+        </div>
+
+        <div class="update-panel">
+            <div class="panel-title">Update</div>
+            
+            <div class="radio-group">
+                <label class="radio-label">
+                    <input type="radio" name="orderStatus" value="Received">
+                    Received
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="orderStatus" value="Ready for Shipping">
+                    Ready for Shipping
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="orderStatus" value="Out For Delivery">
+                    Out For Delivery
+                </label>
+            </div>
+        </div>
+
+        <button class="bottom-update-btn" id="submitUpdateBtn">Update</button>
+
+    </div>
+
+    <script>
+        // Top Navigation Logic
+        document.getElementById('homeBtn').addEventListener('click', function() {
+            alert('Returning to Home Page...');
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            alert('Logging Out...');
+        });
+
+        // Submit Update Logic
+        document.getElementById('submitUpdateBtn').addEventListener('click', function() {
+            // Find which radio button is currently selected
+            const selectedStatus = document.querySelector('input[name="orderStatus"]:checked');
+            
+            if (selectedStatus) {
+                alert(`Status successfully updated to: ${selectedStatus.value}`);
+            } else {
+                alert('Please select a status before updating.');
+            }
+        });
+    </script>
+
+</body>
+</html>

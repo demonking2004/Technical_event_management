@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Portal</title>
+    <style>
+        /* Center everything on the page */
+        body {
+            font-family: Calibri, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffffff;
+        }
+
+        /* Main Light Grey Container */
+        .portal-container {
+            background-color: #e6e6e6;
+            padding: 40px;
+            width: 700px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        /* Welcome Banner */
+        .welcome-banner {
+            background-color: #4a7fc0; /* Dark blue */
+            color: black;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 15px;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        /* Row containing the top 4 buttons */
+        .button-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        /* Standard Blue Buttons */
+        .nav-btn {
+            background-color: #4a7fc0;
+            border: none;
+            color: black;
+            padding: 12px 30px;
+            font-size: 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 120px;
+        }
+
+        .nav-btn:active {
+            background-color: #366092;
+            color: white;
+        }
+
+        /* Dropdown specific positioning */
+        .dropdown-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Light Blue Dropdown Menu */
+        .dropdown-menu {
+            display: none; /* Hidden by default */
+            position: absolute;
+            top: 110%; /* Place right below the Vendor button */
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #bdd7ee;
+            border: 1px solid #9bc2e6;
+            border-radius: 8px;
+            padding: 10px 20px;
+            min-width: 100px;
+            box-shadow: 2px 4px 8px rgba(0,0,0,0.2);
+            text-align: left;
+            z-index: 10;
+        }
+
+        /* Show class for JavaScript toggle */
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-menu ul {
+            list-style-type: disc;
+            padding-left: 15px;
+            margin: 0;
+        }
+
+        .dropdown-menu li {
+            font-size: 13px;
+            color: black;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        
+        .dropdown-menu li:last-child {
+            margin-bottom: 0;
+        }
+
+        .dropdown-menu li:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="portal-container">
+        <div class="welcome-banner">
+            Welcome User
+        </div>
+
+        <div class="button-row">
+            
+            <div class="dropdown-wrapper">
+                <button class="nav-btn" id="vendorBtn">Vendor</button>
+                <div class="dropdown-menu" id="vendorDropdown">
+                    <ul>
+                        <li onclick="alert('Navigating to Catering...')">Catering</li>
+                        <li onclick="alert('Navigating to Florist...')">Florist</li>
+                        <li onclick="alert('Navigating to Decoration...')">Decoration</li>
+                        <li onclick="alert('Navigating to Lighting...')">Lighting</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button class="nav-btn" onclick="alert('Opening Cart...')">Cart</button>
+            <button class="nav-btn" onclick="alert('Viewing Guest List...')">Guest List</button>
+            <button class="nav-btn" onclick="alert('Checking Order Status...')">Order Status</button>
+        </div>
+
+        <button class="nav-btn" onclick="alert('Logging out of User Portal...')">LogOut</button>
+    </div>
+
+    <script>
+        // Toggle the dropdown menu when "Vendor" is clicked
+        const vendorBtn = document.getElementById('vendorBtn');
+        const vendorDropdown = document.getElementById('vendorDropdown');
+
+        vendorBtn.addEventListener('click', function(event) {
+            vendorDropdown.classList.toggle('show');
+            event.stopPropagation(); // Prevents click from bubbling up to the window
+        });
+
+        // Close the dropdown menu if the user clicks anywhere else on the page
+        window.addEventListener('click', function() {
+            if (vendorDropdown.classList.contains('show')) {
+                vendorDropdown.classList.remove('show');
+            }
+        });
+    </script>
+
+</body>
+</html>

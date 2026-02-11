@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management System - Login</title>
+    <style>
+        /* General page reset and centering */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* Main Grey Container */
+        .login-container {
+            background-color: #e6e6e6;
+            padding: 30px 40px;
+            width: 500px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border: 1px solid #ccc;
+        }
+
+        /* Top Navigation Buttons (CHART / BACK) */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .nav-btn {
+            background-color: #4a7fc0;
+            color: black;
+            border: 1px solid #366092;
+            padding: 8px 20px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Light Blue Title Bar */
+        .title-bar {
+            background-color: #c0ddf6;
+            text-align: center;
+            padding: 10px;
+            border: 1px solid #95b3d7;
+            margin-bottom: 30px;
+            font-size: 14px;
+            color: black;
+        }
+
+        /* Input Rows */
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 0 10px;
+        }
+
+        /* Dark Blue Labels */
+        .label {
+            background-color: #4a7fc0;
+            color: black;
+            padding: 8px 15px;
+            width: 80px;
+            text-align: left;
+            border: 1px solid #366092;
+            font-size: 13px;
+        }
+
+        /* Light Blue Input Fields */
+        .input-field {
+            background-color: #c0ddf6;
+            border: 1px solid #95b3d7;
+            padding: 8px 10px;
+            width: 250px;
+            text-align: center;
+            font-size: 13px;
+            color: black;
+            outline: none;
+        }
+
+        /* Bottom Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .action-btn {
+            background-color: #a6a6a6;
+            border: 1px solid #595959;
+            padding: 8px 30px;
+            font-size: 13px;
+            cursor: pointer;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .action-btn:active {
+            background-color: #8c8c8c;
+            box-shadow: inset 1px 1px 3px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="top-nav">
+            <button class="nav-btn" id="chartBtn">CHART</button>
+            <button class="nav-btn" id="backBtn">BACK</button>
+        </div>
+
+        <div class="title-bar">
+            Event Management System
+        </div>
+
+        <div class="form-row">
+            <div class="label">User Id</div>
+            <input type="text" id="userId" class="input-field" value="Vendor">
+        </div>
+
+        <div class="form-row">
+            <div class="label">Password</div>
+            <input type="password" id="password" class="input-field" value="Vendor">
+        </div>
+
+        <div class="action-buttons">
+            <button class="action-btn" id="cancelBtn">Cancel</button>
+            <button class="action-btn" id="loginBtn">Login</button>
+        </div>
+    </div>
+
+    <script>
+        // Cancel Button Logic - Clears the input fields
+        document.getElementById('cancelBtn').addEventListener('click', function() {
+            document.getElementById('userId').value = '';
+            document.getElementById('password').value = '';
+        });
+
+        // Login Button Logic
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            const userId = document.getElementById('userId').value;
+            const password = document.getElementById('password').value;
+            
+            if(userId && password) {
+                alert('Logging in as: ' + userId);
+            } else {
+                alert('Please enter both User Id and Password.');
+            }
+        });
+
+        // Top Navigation Logic
+        document.getElementById('chartBtn').addEventListener('click', function() {
+            alert('Navigating to Chart view...');
+        });
+
+        document.getElementById('backBtn').addEventListener('click', function() {
+            alert('Going back to previous page...');
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products Page</title>
+    <style>
+        /* Center the application on the screen */
+        body {
+            font-family: Calibri, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffffff;
+        }
+
+        /* Main Light Grey Container */
+        .page-container {
+            background-color: #e6e6e6;
+            padding: 30px 40px 50px 40px;
+            width: 800px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* Top Navigation Row */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        /* Green Outline Buttons */
+        .outline-btn {
+            background-color: #ffffff;
+            border: 1px solid #4caf50;
+            color: #4caf50;
+            padding: 8px 30px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+
+        .outline-btn:active {
+            background-color: #f0fdf0;
+        }
+
+        /* Vendor Name Banner (Centered) */
+        .vendor-title-container {
+            text-align: center;
+            margin-top: -10px;
+        }
+
+        .vendor-badge {
+            background-color: #4a7fc0; /* Dark blue */
+            color: black;
+            display: inline-block;
+            padding: 8px 40px;
+            font-size: 15px;
+        }
+
+        /* Products Sub-Banner (Left Aligned) */
+        .products-badge {
+            background-color: #4a7fc0; /* Dark blue */
+            color: black;
+            display: inline-block;
+            padding: 8px 40px;
+            font-size: 14px;
+            margin-top: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* Container for the 4 Product Cards */
+        .cards-wrapper {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* Individual Product Card */
+        .product-card {
+            background-color: #4a7fc0; /* Dark blue */
+            color: black;
+            border-radius: 15px;
+            padding: 20px 10px;
+            width: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 2px 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .product-card h3 {
+            margin: 5px 0 15px 0;
+            font-size: 15px;
+            font-weight: normal;
+        }
+
+        .product-card p {
+            margin: 10px 0 35px 0;
+            font-size: 14px;
+        }
+
+        /* Add to Cart Button */
+        .add-cart-btn {
+            background-color: #ffffff;
+            border: none;
+            color: black;
+            padding: 8px 15px;
+            font-size: 13px;
+            cursor: pointer;
+            border-radius: 2px;
+            width: 85%;
+        }
+
+        .add-cart-btn:active {
+            background-color: #e0e0e0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        
+        <div class="top-nav">
+            <button class="outline-btn" id="homeBtn">Home</button>
+            <button class="outline-btn" id="logoutBtn">LogOut</button>
+        </div>
+
+        <div class="vendor-title-container">
+            <div class="vendor-badge">Vendor Name</div>
+        </div>
+
+        <div class="products-badge">Products</div>
+
+        <div class="cards-wrapper">
+            
+            <div class="product-card">
+                <h3>Product 1</h3>
+                <p>Price</p>
+                <button class="add-cart-btn" onclick="addToCart(1)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <h3>Product 2</h3>
+                <p>Price</p>
+                <button class="add-cart-btn" onclick="addToCart(2)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <h3>Product 3</h3>
+                <p>Price</p>
+                <button class="add-cart-btn" onclick="addToCart(3)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <h3>Product 4</h3>
+                <p>Price</p>
+                <button class="add-cart-btn" onclick="addToCart(4)">Add to Cart</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // Interactivity for Top Buttons
+        document.getElementById('homeBtn').addEventListener('click', () => {
+            alert('Returning to Home Page...');
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            alert('Logging Out...');
+        });
+
+        // Add to Cart Logic
+        function addToCart(productId) {
+            alert(`Product ${productId} added to your cart!`);
+        }
+    </script>
+
+</body>
+</html>

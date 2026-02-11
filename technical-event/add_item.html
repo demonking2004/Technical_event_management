@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor - Add Item</title>
+    <style>
+        /* Center the application on the screen */
+        body {
+            font-family: Calibri, Arial, sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Main Application Container (Light Grey) */
+        .app-container {
+            background-color: #e6e6e6;
+            padding: 30px;
+            width: 850px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Top Navigation Bar (Dark Blue) */
+        .top-bar {
+            background-color: #4472c4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+        }
+
+        .welcome-text {
+            color: black;
+            font-size: 15px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            padding: 8px 15px;
+            font-size: 13px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .nav-btn:active {
+            background-color: #e0e0e0;
+        }
+
+        /* Main Content Split */
+        .main-content {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Left Panel - Add Product Form */
+        .left-panel {
+            background-color: #4472c4;
+            flex: 1;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .form-input {
+            background-color: #e6e6e6;
+            border: none;
+            padding: 12px;
+            width: 85%;
+            text-align: center;
+            font-size: 14px;
+            color: black;
+            outline: none;
+            border-radius: 4px;
+        }
+
+        .add-btn {
+            background-color: #ffffff;
+            border: none;
+            padding: 10px 25px;
+            margin-top: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .add-btn:active {
+            background-color: #e0e0e0;
+        }
+
+        /* Right Panel - Product Grid Table */
+        .right-panel {
+            flex: 1.8; /* Takes up slightly more space than the left panel */
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: auto 1fr;
+            gap: 15px;
+        }
+
+        /* Grid Items (Blue Boxes) */
+        .grid-header, .grid-cell {
+            background-color: #4472c4;
+            color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 15px 10px;
+            font-size: 14px;
+        }
+
+        .grid-header {
+            font-weight: normal;
+        }
+
+        /* Make the image placeholder taller */
+        .image-placeholder {
+            min-height: 100px;
+        }
+
+        /* Action Column Buttons */
+        .action-column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .action-btn {
+            background-color: #4472c4;
+            border: none;
+            color: black;
+            padding: 15px 10px;
+            flex: 1;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .action-btn:active {
+            background-color: #366092;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="top-bar">
+            <div class="welcome-text">Welcome 'Vendor Name'</div>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="alert('Viewing Product Status')">Product Status</button>
+                <button class="nav-btn" onclick="alert('Requesting Item')">Request Item</button>
+                <button class="nav-btn" onclick="alert('Viewing Products')">View Product</button>
+                <button class="nav-btn" onclick="alert('Logging out...')">Log Out</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            
+            <section class="left-panel">
+                <input type="text" placeholder="Product Name" class="form-input">
+                <input type="text" placeholder="Product Price" class="form-input">
+                <input type="text" placeholder="Product Image" class="form-input">
+                
+                <button class="add-btn" onclick="alert('Product Added!')">Add The Product</button>
+            </section>
+
+            <section class="right-panel">
+                <div class="grid-header">Product<br>Image</div>
+                <div class="grid-header">Product<br>Name</div>
+                <div class="grid-header">Product<br>Price</div>
+                <div class="grid-header">Action</div>
+
+                <div class="grid-cell image-placeholder">Image</div>
+                <div class="grid-cell">Image Name</div>
+                <div class="grid-cell">Rs/-</div>
+                <div class="action-column">
+                    <button class="action-btn" onclick="alert('Delete clicked')">Delete</button>
+                    <button class="action-btn" onclick="alert('Update clicked')">Update</button>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

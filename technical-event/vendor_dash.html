@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Dashboard</title>
+    <style>
+        /* Center everything on the page */
+        body {
+            font-family: Calibri, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffffff;
+        }
+
+        /* Main Blue Container */
+        .dashboard-container {
+            background-color: #4472c4; /* Matches the Excel default blue */
+            padding: 50px 40px;
+            width: 550px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Light Grey Welcome Banner */
+        .welcome-banner {
+            background-color: #e7e6e6;
+            text-align: center;
+            padding: 15px;
+            margin-bottom: 40px;
+            font-size: 16px;
+            color: #000;
+        }
+
+        /* Flexbox to align buttons horizontally */
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        /* Light Grey Action Buttons */
+        .dash-btn {
+            background-color: #e7e6e6;
+            border: 1px solid #ccc;
+            padding: 10px 0;
+            flex: 1; /* Makes all buttons take up equal width */
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #000;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        /* Button click effect */
+        .dash-btn:active {
+            background-color: #d0d0d0;
+            box-shadow: inset 1px 1px 3px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <div class="welcome-banner">
+            Welcome<br>Vendor
+        </div>
+        
+        <div class="button-group">
+            <button class="dash-btn" onclick="alert('Navigating to Your Items...')">Your Item</button>
+            <button class="dash-btn" onclick="alert('Opening Add New Item form...')">Add New Item</button>
+            <button class="dash-btn" onclick="alert('Viewing Transactions...')">Transaction</button>
+            <button class="dash-btn" onclick="alert('Logging out...')">LogOut</button>
+        </div>
+    </div>
+
+</body>
+</html>

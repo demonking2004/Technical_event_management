@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <style>
+        /* Center the application on the screen */
+        body {
+            font-family: Calibri, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffffff;
+        }
+
+        /* Main Light Grey Container */
+        .cart-container {
+            background-color: #e6e6e6;
+            padding: 40px;
+            width: 900px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Top Navigation Row */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        /* Green Outline Buttons */
+        .outline-btn {
+            background-color: #ffffff;
+            border: 1px solid #4caf50;
+            color: #000;
+            padding: 8px 20px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .outline-btn:active {
+            background-color: #f0fdf0;
+        }
+
+        /* Shopping Cart Title Banner */
+        .title-banner {
+            background-color: #bdd7ee; /* Light blue */
+            text-align: center;
+            padding: 12px;
+            font-size: 15px;
+            color: black;
+            margin-bottom: 30px;
+            width: 60%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Cart Grid Layout */
+        .cart-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* Grid Headers (Square Blue Boxes) */
+        .grid-header {
+            background-color: #4a7fc0; /* Dark blue */
+            color: black;
+            text-align: center;
+            padding: 15px 10px;
+            font-size: 14px;
+            border-radius: 3px;
+        }
+
+        /* Grid Data Cells (Rounded Blue Boxes) */
+        .grid-item {
+            background-color: #4a7fc0;
+            color: black;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 10px;
+            font-size: 14px;
+            border-radius: 12px; /* Distinct rounded corners from mockup */
+            min-height: 70px;
+        }
+
+        /* Dropdown styling for Quantity */
+        .qty-select {
+            background-color: transparent;
+            border: none;
+            color: black;
+            font-size: 14px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .qty-select option {
+            color: black;
+            background-color: #ffffff;
+        }
+
+        /* Footer Row (Grand Total & Delete All) */
+        .cart-footer {
+            background-color: #4a7fc0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            margin-bottom: 40px;
+            border-radius: 3px;
+        }
+
+        .grand-total {
+            color: black;
+            font-size: 15px;
+        }
+
+        .delete-btn {
+            background-color: #ffffff;
+            border: none;
+            color: black;
+            padding: 8px 25px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .delete-btn:active {
+            background-color: #e0e0e0;
+        }
+
+        /* Proceed to Checkout Button */
+        .checkout-wrapper {
+            text-align: center;
+        }
+
+        .checkout-btn {
+            background-color: #ffffff;
+            border: 1px solid #4caf50;
+            color: #000;
+            padding: 12px 60px;
+            font-size: 15px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .checkout-btn:active {
+            background-color: #f0fdf0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="cart-container">
+        
+        <div class="top-nav">
+            <button class="outline-btn" onclick="alert('Navigating to Home')">Home</button>
+            <button class="outline-btn" onclick="alert('Viewing Products')">View Product</button>
+            <button class="outline-btn" onclick="alert('Requesting Item')">Request Item</button>
+            <button class="outline-btn" onclick="alert('Checking Product Status')">Product Status</button>
+            <button class="outline-btn" onclick="alert('Logging Out...')">LogOut</button>
+        </div>
+
+        <div class="title-banner">
+            Shopping Cart
+        </div>
+
+        <div class="cart-grid">
+            <div class="grid-header">Image</div>
+            <div class="grid-header">Name</div>
+            <div class="grid-header">Price</div>
+            <div class="grid-header">Quantity</div>
+            <div class="grid-header">Total Price</div>
+            <div class="grid-header">Action</div>
+
+            <div class="grid-item">Image</div>
+            <div class="grid-item">Product Name</div>
+            <div class="grid-item">100/-</div>
+            <div class="grid-item">
+                <select class="qty-select" onchange="alert('Quantity changed to: ' + this.value)">
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="grid-item">200/-</div>
+            <div class="grid-item" style="cursor: pointer;" onclick="alert('Item Removed')">Remove</div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="grand-total">Grand Total 200/-</div>
+            <button class="delete-btn" onclick="alert('All items deleted!')">Delete All</button>
+        </div>
+
+        <div class="checkout-wrapper">
+            <button class="checkout-btn" onclick="alert('Proceeding to Checkout...')">Proceed to CheckOut</button>
+        </div>
+
+    </div>
+
+</body>
+</html>

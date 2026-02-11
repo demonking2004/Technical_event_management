@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Status</title>
+    <style>
+        /* Center everything on the page */
+        body {
+            font-family: Calibri, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffffff;
+        }
+
+        /* Wrapper to hold the top banner and the grey box */
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 900px;
+        }
+
+        /* Top Title Banner */
+        .title-banner {
+            background-color: #4a7fc0; /* Dark blue */
+            color: black;
+            text-align: center;
+            padding: 12px;
+            width: 50%;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* Main Grey Container */
+        .status-container {
+            background-color: #e6e6e6; /* Light grey */
+            padding: 30px 40px 50px 40px;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Top Row Navigation (Home & LogOut) */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        /* Standard Blue Buttons */
+        .nav-btn {
+            background-color: #4a7fc0;
+            color: black;
+            border: none;
+            padding: 12px 35px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .nav-btn:active {
+            background-color: #366092;
+            color: white;
+        }
+
+        /* 6-Column Grid for Data */
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px 20px; /* row-gap, column-gap */
+        }
+
+        /* Blue Grid Blocks (Used for both headers and data cells) */
+        .grid-block {
+            background-color: #4a7fc0;
+            color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 15px 10px;
+            font-size: 14px;
+            min-height: 20px; /* Ensures empty blocks maintain height */
+        }
+
+        /* Make Action Blocks Clickable */
+        .action-block {
+            cursor: pointer;
+        }
+
+        .action-block:active {
+            background-color: #366092;
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+        
+        <div class="title-banner">Product Status</div>
+
+        <div class="status-container">
+            
+            <div class="top-nav">
+                <button class="nav-btn" id="homeBtn">Home</button>
+                <button class="nav-btn" id="logoutBtn">LogOut</button>
+            </div>
+
+            <div class="data-grid">
+                
+                <div class="grid-block">Name</div>
+                <div class="grid-block">E-Mail</div>
+                <div class="grid-block">Address</div>
+                <div class="grid-block">Status</div>
+                <div class="grid-block">Update</div>
+                <div class="grid-block">Delete</div>
+
+                <div class="grid-block">&nbsp;</div>
+                <div class="grid-block">&nbsp;</div>
+                <div class="grid-block">&nbsp;</div>
+                <div class="grid-block">&nbsp;</div>
+                <div class="grid-block action-block" onclick="alert('Update Clicked!')">&nbsp;</div>
+                <div class="grid-block action-block" onclick="alert('Delete Clicked!')">&nbsp;</div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Navigation Logic
+        document.getElementById('homeBtn').addEventListener('click', function() {
+            alert('Navigating to Home...');
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            alert('Logging Out...');
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Page</title>
+    <style>
+        /* Center everything on the page */
+        body {
+            font-family: Calibri, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffffff;
+        }
+
+        /* Main Grey Container */
+        .page-container {
+            background-color: #e6e6e6;
+            padding: 30px 40px 50px 40px;
+            width: 800px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* Top Navigation (Home & LogOut) */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .outline-btn {
+            background-color: #ffffff;
+            border: 1px solid #4caf50; /* Green border */
+            color: #4caf50; /* Green text */
+            padding: 8px 25px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+
+        .outline-btn:active {
+            background-color: #f0fdf0;
+        }
+
+        /* Centered Title Banner */
+        .title-banner {
+            background-color: #4a7fc0; /* Dark blue */
+            color: black;
+            text-align: center;
+            padding: 10px;
+            margin: 0 auto 40px auto;
+            width: 400px; /* Adjust to match mockup width */
+            font-size: 15px;
+        }
+
+        /* Container for the 4 Vendor Cards */
+        .cards-wrapper {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* Individual Vendor Card */
+        .vendor-card {
+            background-color: #4a7fc0; /* Dark blue */
+            color: black;
+            border-radius: 15px; /* Rounded corners like the mockup */
+            padding: 20px 10px 30px 10px;
+            width: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 2px 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .vendor-card h3 {
+            margin: 10px 0;
+            font-size: 15px;
+            font-weight: normal;
+        }
+
+        .vendor-card p {
+            margin: 15px 0 30px 0;
+            font-size: 13px;
+        }
+
+        /* Shop Item Button inside Card */
+        .shop-btn {
+            background-color: #ffffff;
+            border: none;
+            color: black;
+            padding: 8px 15px;
+            font-size: 13px;
+            cursor: pointer;
+            border-radius: 2px;
+            width: 80%;
+        }
+
+        .shop-btn:active {
+            background-color: #e0e0e0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        
+        <div class="top-nav">
+            <button class="outline-btn" onclick="alert('Going to Home...')">Home</button>
+            <button class="outline-btn" onclick="alert('Logging Out...')">LogOut</button>
+        </div>
+
+        <div class="title-banner">
+            Vendor Florist
+        </div>
+
+        <div class="cards-wrapper">
+            
+            <div class="vendor-card">
+                <h3>Vendor 1</h3>
+                <p>Contact Details</p>
+                <button class="shop-btn" onclick="alert('Viewing items for Vendor 1')">Shop Item</button>
+            </div>
+
+            <div class="vendor-card">
+                <h3>Vendor 2</h3>
+                <p>Contact Details</p>
+                <button class="shop-btn" onclick="alert('Viewing items for Vendor 2')">Shop Item</button>
+            </div>
+
+            <div class="vendor-card">
+                <h3>Vendor 3</h3>
+                <p>Contact Details</p>
+                <button class="shop-btn" onclick="alert('Viewing items for Vendor 3')">Shop Item</button>
+            </div>
+
+            <div class="vendor-card">
+                <h3>Vendor 4</h3>
+                <p>Contact Details</p>
+                <button class="shop-btn" onclick="alert('Viewing items for Vendor 4')">Shop Item</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
